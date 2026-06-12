@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Giles for Fremont County Sheriff</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0a2540;
+  --secondary:#c5a059;
+  --text-dark:#1f2937;
+  --text-light:#4b5563;
+  --bg-light:#f3f4f6;
+  --white:#ffffff;
+  --border:#e5e7eb;
+  --radius:8px;
+  --shadow:0 4px 10px rgba(0,0,0,.06);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Open Sans',sans-serif;
+  background:var(--bg-light);
+  color:var(--text-dark);
+  line-height:1.7;
+}
+
+h1,h2,h3{
+  font-family:'Montserrat',sans-serif;
+}
+
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* HERO */
+
+header{
+  background:
+    linear-gradient(rgba(10,37,64,.65),rgba(10,37,64,.65)),
+    url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=80");
+  background-size:cover;
+  background-position:center;
+  text-align:center;
+  color:white;
+  padding:140px 20px;
+}
+
+header h1{
+  font-size:3.5rem;
+  color:white;
+  margin-bottom:15px;
+}
+
+header p{
+  color:var(--secondary);
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+/* NAV */
+
+nav{
+  background:var(--primary);
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  justify-content:center;
+}
+
+nav a{
+  display:block;
+  padding:18px 24px;
+  text-decoration:none;
+  color:rgba(255,255,255,.85);
+  text-transform:uppercase;
+  font-size:.9rem;
+  font-weight:600;
+  transition:.3s;
+}
+
+nav a:hover{
+  background:rgba(255,255,255,.08);
+  color:white;
+}
+
+/* SECTIONS */
+
+section{
+  padding:80px 0;
+}
+
+.card{
+  background:white;
+  padding:50px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border-top:4px solid var(--primary);
+}
+
+h2{
+  color:var(--primary);
+  font-size:2rem;
+  margin-bottom:30px;
+  padding-bottom:15px;
+  border-bottom:1px solid var(--border);
+}
+
+/* ABOUT */
+
+blockquote{
+  margin-top:30px;
+  padding:30px;
+  background:#f0f4f8;
+  border-left:5px solid var(--secondary);
+  color:var(--primary);
+  font-size:1.1rem;
+  font-style:italic;
+}
+
+/* ACCORDION */
+
+.accordion-item{
+  border:1px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+  margin-bottom:15px;
+}
+
+.accordion-button{
+  width:100%;
+  border:none;
+  background:#f9fafb;
+  text-align:left;
+  padding:20px;
+  cursor:pointer;
+  font-size:1.05rem;
+  font-family:'Montserrat',sans-serif;
+  font-weight:700;
+  color:var(--primary);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.accordion-button:hover{
+  background:#eef2f6;
+}
+
+.accordion-button::after{
+  content:"+";
+  color:var(--secondary);
+  font-size:1.5rem;
+}
+
+.accordion-button.active::after{
+  content:"−";
+}
+
+.accordion-content{
+  display:none;
+  padding:25px;
+  border-top:1px solid var(--border);
+}
+
+.accordion-content p{
+  color:var(--text-light);
+}
+
+/* CHECKLIST */
+
+.checklist{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:15px;
+}
+
+.checklist li{
+  position:relative;
+  padding-left:30px;
+}
+
+.checklist li::before{
+  content:"✔";
+  position:absolute;
+  left:0;
+  color:var(--secondary);
+  font-weight:bold;
+}
+
+/* HISTORY */
+
+.history-content{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+.history-text h3{
+  color:var(--secondary);
+  margin-bottom:15px;
+}
+
+.history-text p{
+  color:var(--text-light);
+  margin-bottom:20px;
+}
+
+.values-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:20px;
+}
+
+.value-box{
+  background:#f8fafc;
+  border-left:4px solid var(--secondary);
+  padding:25px;
+  border-radius:var(--radius);
+}
+
+.value-box h3{
+  color:var(--primary);
+  margin-bottom:10px;
+}
+
+.value-box p{
+  color:var(--text-light);
+}
+/* POLLS */
+
+.poll-box{
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+  margin-bottom:25px;
+  background:#fff;
+}
+
+.poll-question{
+  font-weight:700;
+  color:var(--primary);
+  margin-bottom:15px;
+  font-size:1.05rem;
+}
+
+.poll-bar{
+  height:26px;
+  background:#eee;
+  border-radius:13px;
+  overflow:hidden;
+  margin-bottom:10px;
+}
+
+.poll-fill{
+  height:100%;
+}
+
+.fill-a{
+  background:var(--primary);
+}
+
+.fill-b{
+  background:var(--secondary);
+}
+
+.poll-labels{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:6px;
+}
+
+.vote-btns{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+
+.vote-btn{
+  flex:1;
+  padding:12px;
+  border:2px solid var(--primary);
+  background:#fff;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.vote-btn:hover{
+  background:var(--primary);
+  color:#fff;
+}
+
+.vote-btn:disabled{
+  background:#ccc;
+  border-color:#ccc;
+  color:#666;
+  cursor:not-allowed;
+}
+
+.success{
+  display:none;
+  margin-top:20px;
+  padding:15px;
+  border-radius:6px;
+  background:#d4edda;
+  color:#155724;
+  text-align:center;
+}
+
+/* CONTACT */
+
+.contact-grid{
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.contact-item{
+  flex:1;
+  min-width:250px;
+  text-align:center;
+  padding:25px;
+  background:#f8fafc;
+  border-radius:var(--radius);
+}
+
+.contact-item strong{
+  display:block;
+  margin-bottom:10px;
+  color:var(--primary);
+  font-size:1.1rem;
+}
+
+/* CTA */
+
+.cta-container{
+  text-align:center;
+  background:var(--primary);
+  color:white;
+  padding:80px 30px;
+  border-radius:var(--radius);
+}
+
+.cta-container h2{
+  color:white;
+  border:none;
+}
+
+.btn-primary{
+  display:inline-block;
+  margin-top:25px;
+  padding:15px 40px;
+  background:var(--secondary);
+  color:white;
+  text-decoration:none;
+  border-radius:4px;
+  text-transform:uppercase;
+  font-weight:bold;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.btn-primary:hover{
+  background:#b08d4b;
+}
+
+/* FOOTER */
+
+footer{
+  background:#0f172a;
+  color:#94a3b8;
+  text-align:center;
+  padding:40px 20px;
+}
+
+/* MOBILE */
+
+@media (max-width:768px){
+
+  header h1{
+    font-size:2.2rem;
+  }
+
+  nav ul{
+    flex-direction:column;
+  }
+
+  .card{
+    padding:30px;
+  }
+
+  .history-content{
+    grid-template-columns:1fr;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <h1>Giles for Fremont County Sheriff</h1>
+    <p>Constitutional Leadership • Integrity • Service</p>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#principles">Principles</a></li>
+    <li><a href="#community">Plan</a></li>
+    <li><a href="#history">Fremont County</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="about">
+  <div class="container">
+    <div class="card">
+      <h2>About the Campaign</h2>
+
+      <p>
+        Fremont County deserves a Sheriff's Office grounded in
+        <strong>integrity</strong>,
+        <strong>accountability</strong>,
+        and <strong>constitutional</strong> responsibility.
+      </p>
+
+      <blockquote>
+        "No victim, no crime. We will focus on protecting the safety and property of the people of Fremont County, prioritized over revenue-driven policing."
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="container">
+    <div class="card">
+      <h2>Core Principles</h2>
+
+      <div class="accordion">
+
+        <div class="accordion-item">
+          <button class="accordion-button">
+            U.S. Constitution
+          </button>
+          <div class="accordion-content">
+            <p>
+              The Sheriff is the chief law enforcement officer of the county, directly accountable to the people who elect them rather than to state or federal agencies. This unique position means the Sheriff has both the authority and responsibility to prioritize local concerns, uphold constitutional rights, and enforce the law with integrity.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-button">
+            Wyoming Values
+          </button>
+          <div class="accordion-content">
+            <p>
+              We reflect the Wyoming values of independence, self-reliance, and personal responsibility that have long defined our communities. Fairness means applying the law consistently and without favoritism, ensuring every person is treated with equal dignity and respect under the Constitution.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-button">
+            Transparency & Accountability
+          </button>
+          <div class="accordion-content">
+            <p>
+              Public trust depends on honest, transparent, and consistent communication between law enforcement and the community it serves. When information is shared clearly and truthfully, it helps build accountability and reduces misunderstandings between citizens and the Sheriff’s Office. That commitment to honesty also means misconduct will not be ignored or protected, and officers who violate the public’s trust will be held accountable.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="community">
+  <div class="container">
+    <div class="card">
+      <h2>Community Policing Plan</h2>
+
+      <ul class="checklist">
+        <li>Protect constitutional rights in every interaction</li>
+        <li>Prioritize crimes against real victims</li>
+        <li>De-escalation and peaceful resolution first</li>
+        <li>Equal application of the law</li>
+        <li>Reject revenue-driven policing</li>
+        <li>Enhanced training for deputies</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="polls-section">
+  <div class="container">
+    <div class="card">
+
+      <h2>Community Pulse Check</h2>
+
+      <p>
+        We are now collecting responses through Google Forms. Click the button below to cast your vote.
+      </p>
+
+      <a href="https://forms.gle/Xs2EMEY8KGfDQTJV8" class="btn-primary" target="_blank" rel="noopener noreferrer">
+        Take the poll
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="history">
+  <div class="container">
+    <div class="card">
+      <h2>Fremont County, Wyoming</h2>
+
+      <div class="history-content">
+
+        <div class="history-text">
+          <h3>A Legacy of Independence</h3>
+          <p>
+            Fremont County was founded on the pioneer spirit of resilience, hard work, and self-reliance in the face of challenge. That legacy reflects a community built by people who valued freedom, responsibility, and cooperation to survive and thrive in a demanding environment. Today, that same spirit continues to guide how we approach public safety and service to our citizens.
+          </p>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-box">
+            <h3>Integrity</h3>
+            <p>Doing what is right.</p>
+          </div>
+
+          <div class="value-box">
+            <h3>Family & Faith</h3>
+            <p>Our foundation.</p>
+          </div>
+
+          <div class="value-box">
+            <h3>Hard Work</h3>
+            <p>Built with our hands.</p>
+          </div>
+
+          <div class="value-box">
+            <h3>Liberty</h3>
+            <p>Constitutional freedoms.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="card">
+      <h2>Get in Touch</h2>
+
+      <div class="contact-grid">
+
+        <div class="contact-item">
+          <strong>Email</strong>
+          <p>giles4sheriff307@gmail.com
+        </div>
+
+        <div class="contact-item">
+          <strong>Phone</strong>
+          <p>307-438-5751
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-container">
+      <h2>Serving Fremont County</h2>
+      <p>Constitutional leadership. Local accountability.</p>
+      <a href="#contact" class="btn-primary">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>
+    Paid for by Absolutely Nobody
+    <span id="view-counter">(Page views: 0)</span>
+  </p>
+</footer>
+
+<script>
+
+// ACCORDION
+
+document.querySelectorAll('.accordion-button').forEach(button => {
+  button.addEventListener('click', () => {
+
+    const content = button.nextElementSibling;
+    const isOpen = button.classList.contains('active');
+
+    document.querySelectorAll('.accordion-button').forEach(btn => {
+      btn.classList.remove('active');
+    });
+
+    document.querySelectorAll('.accordion-content').forEach(panel => {
+      panel.style.display = 'none';
+    });
+
+    if(!isOpen){
+      button.classList.add('active');
+      content.style.display = 'block';
+    }
+
+  });
+});
+
+
+function updateViewCounter() {
+  const counterElement = document.getElementById('view-counter');
+  if (!counterElement) return;
+
+  const key = 'fremontSheriffPageViews';
+  let views = parseInt(localStorage.getItem(key), 10);
+  if (Number.isNaN(views)) {
+    views = 0;
+  }
+
+  views += 1;
+  localStorage.setItem(key, views);
+  counterElement.textContent = `(Page views: ${views})`;
+}
+
+updateViewCounter();
+
+</script>
